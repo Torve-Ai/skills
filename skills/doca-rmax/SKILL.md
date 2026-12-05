@@ -25,16 +25,19 @@ metadata:
     - rmax
     - rivermax
 compatibility: >
-  Requires DOCA SDK at /opt/mellanox/doca on Linux (Ubuntu 22.04/24.04
-  or RHEL/SLES) on the target BlueField DPU (DOCA Rivermax apps run only
+  Requires DOCA SDK (a local install at /opt/mellanox/doca, the NGC DOCA
+  container, or a remote DOCA host) on Linux (Ubuntu 22.04/24.04 or
+  RHEL/SLES) on the target BlueField DPU (DOCA Rivermax apps run only
   there), with `doca-sdk-rmax` from the DOCA repo AND a separately
-  obtained Rivermax license readable by the user. Reads
-  the local install via `pkg-config doca-rmax`; route Rivermax SDK
-  install/license questions to the public Rivermax guide. The validation
-  steps require a live DOCA install.
+  obtained Rivermax license readable by the user. Reads the local install
+  via `pkg-config doca-rmax`; route Rivermax SDK install/license
+  questions to the public Rivermax guide. The validation steps require a
+  live DOCA install.
 ---
 
 # DOCA Rivermax
+
+> **Host checks.** Commands here that inspect the user's DOCA host (listing or reading `/opt/mellanox/doca`, release files such as `/etc/mlnx-release` or `/etc/nvidia/bf-release`, `/dev/mst`) or reach the BlueField (RShim, SSH, BMC) are for that host. Run them yourself only if the user confirms you are on it; otherwise answer from this skill, give the commands for the user to run, and treat values you can't see as unknown.
 
 ## Examples
 

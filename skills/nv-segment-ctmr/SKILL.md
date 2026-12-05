@@ -1,7 +1,7 @@
 ---
 name: nv-segment-ctmr
 description: Used for running NV-Segment-CTMR on CT or MRI NIfTI volumes and recording label-map evidence. Not for clinical interpretation.
-license: Apache-2.0
+license: Apache-2.0 AND CC-BY-4.0
 allowed-tools: Bash, Read, Write, WebFetch, Env
 metadata:
   author: 'NVIDIA MedTech Team'
@@ -159,7 +159,7 @@ Pass `--ground-truth PATH` to record a reference label-map path under
 paired verifier's job.
 
 Anatomy plausibility and optional per-class Dice/IoU against the recorded
-ground truth can be checked by `verifiers/ct_segmentation_quality_v1` for
+ground truth can be checked by `verifiers/ct-segmentation-quality-v1` for
 CT-body outputs.
 
 Not for clinical interpretation, production deployment, autonomous diagnosis,

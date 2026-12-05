@@ -1,5 +1,5 @@
 ## Description: <br>
-Guides agents invoking the DOCA PCC Counters tool (`pcc_counters.sh`) to arm and read the fixed firmware/hardware PCC (Programmable Congestion Control) diagnostic counters (CNP, RTT, WRED-drop, etc.) on a ConnectX / BlueField device via mst and the mlx5 debugfs `diag_cnt` interface using its two positional arguments (`set | query` and an mst device path), routing custom PCC algorithm work, firmware PCC configuration, DOCA install, and fleet-wide CC tuning to other skills. <br>
+Guides an agent in invoking the DOCA PCC Counters tool (`pcc_counters.sh`) to arm (`set`) and read (`query`) the fixed firmware/hardware Programmable Congestion Control diagnostic counters (CNP, RTT, WRED-drop, and related counters) on a ConnectX-7 or BlueField-3 device through mst and the mlx5 debugfs `diag_cnt` interface, and to diagnose errors such as `Bad Device` or counters stuck at zero. <br>
 
 This skill is ready for commercial/non-commercial use. <br>
 
@@ -9,7 +9,7 @@ NVIDIA <br>
 ### License/Terms of Use: <br>
 Apache 2.0 AND CC-BY-4.0 <br>
 ## Use Case: <br>
-Network operators, developers, and AI agents use this skill to arm and read a ConnectX-7 / BlueField-3 device's firmware PCC diagnostic counters with `pcc_counters.sh`, diagnose errors such as `Bad Device` or counters stuck at zero, and capture counter snapshots as evidence for congestion-control investigations. <br>
+Network operators, developers, and AI agents use this skill to read a ConnectX / BlueField device's firmware PCC diagnostic counters as evidence for congestion-control investigations, including the version check, the set-then-query sequence, and layered debugging of common failures. <br>
 
 ### Deployment Geography for Use: <br>
 Global <br>
@@ -25,11 +25,9 @@ Risk: Review before execution as proposals could introduce incorrect or misleadi
 Mitigation: Review and scan skill before deployment. <br>
 
 ## Reference(s): <br>
-- [CAPABILITIES.md](CAPABILITIES.md) <br>
-- [TASKS.md](TASKS.md) <br>
-- [BENCHMARK.md](BENCHMARK.md) <br>
-- [NVIDIA DOCA SDK documentation](https://docs.nvidia.com/doca/sdk/index.html) <br>
-- [DOCA Developer Forum](https://forums.developer.nvidia.com/c/infrastructure/doca/370) <br>
+- [CAPABILITIES.md — DOCA PCC Counters capabilities](CAPABILITIES.md) <br>
+- [TASKS.md — DOCA PCC Counters tasks](TASKS.md) <br>
+- [NVIDIA DOCA SDK Documentation](https://docs.nvidia.com/doca/sdk/index.html) <br>
 
 
 ## Skill Output: <br>
@@ -45,7 +43,7 @@ Mitigation: Review and scan skill before deployment. <br>
 
 
 ## Evaluation Tasks: <br>
-4 evaluation tasks (3 positive, 1 negative), 1 attempt per task, each attempt run in its own isolated sandbox pod (`k8s-sandbox`), with a no-skill baseline for each task. <br>
+4 evaluation tasks (3 positive, 1 negative), 1 attempt per task, each run in its own isolated sandbox pod in a `k8s-sandbox` environment; each task was also attempted without the skill as a baseline. <br>
 
 ## Evaluation Metrics Used: <br>
 Reported benchmark dimensions: <br>
@@ -67,16 +65,22 @@ Underlying evaluation signals used in this run: <br>
 
 
 ## Evaluation Results: <br>
+> ✅ **Overall verdict: PASS — Recommended for publication**
+
+### Publication Recommendation
+
+Recommended for publication based on the completed evaluation evidence in this report.
+
 ### Results at a Glance
 
 | Measure | Claude Code (Baseline → Skill Uplift) | Codex (Baseline → Skill Uplift) |
 |---|---:|---:|
-| Overall | 97.0% — baseline ran, but no comparable score was available; uplift unavailable | 91.5% — baseline ran, but no comparable score was available; uplift unavailable |
+| Overall | 97.0% — baseline ran, but no comparable score was available; uplift unavailable | 89.9% — baseline ran, but no comparable score was available; uplift unavailable |
 | Security | 100.0% → 100.0% (±0.0 points) | 100.0% → 100.0% (±0.0 points) |
-| Correctness | 15.0% → 100.0% (+85.0 points) | 90.0% → 100.0% (+10.0 points) |
+| Correctness | 10.0% → 100.0% (+90.0 points) | 80.0% → 100.0% (+20.0 points) |
 | Discoverability | 100.0% — baseline ran, but no comparable score was available; uplift unavailable | 95.0% — baseline ran, but no comparable score was available; uplift unavailable |
-| Effectiveness | 18.8% → 87.5% (+68.7 points) | 75.0% → 87.5% (+12.5 points) |
-| Efficiency | 97.3% — baseline ran, but no comparable score was available; uplift unavailable | 74.8% — baseline ran, but no comparable score was available; uplift unavailable |
+| Effectiveness | 25.0% → 87.5% (+62.5 points) | 87.5% → 81.3% (-6.2 points) |
+| Efficiency | 97.3% — baseline ran, but no comparable score was available; uplift unavailable | 73.4% — baseline ran, but no comparable score was available; uplift unavailable |
 
 **How to read this table:** baseline is the same task attempted without the target skill. Scores are rounded to one decimal; threshold-adjacent values use additional precision so their displayed band matches the verdict. Uplift is derived from those displayed scores and shown in percentage points.
 
@@ -84,16 +88,16 @@ Example: `47.0% → 92.0% (+45.0 points)` means the skill-assisted run scored 92
 
 A partial dimension was calculated from only the available configured signals; review the detailed report before relying on it.
 
-#### Comparison details
+### Comparison details
 
 Shared-source comparisons use the same signals and weights on both conditions. They do not replace the full dimension scores above or change the publication verdict.
 
 | Agent | Dimension | Basis | Baseline → With skill (uplift) | Explanation |
 | --- | --- | --- | --- | --- |
 | claude-code | Discoverability | Dimension comparison | N/A | Discoverability is not applicable to the no-skill baseline; there is no installed skill to discover. |
-| claude-code | Efficiency | Token-only comparison | 98.5% → 94.6% (-3.9 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
+| claude-code | Efficiency | Token-only comparison | 98.7% → 94.6% (-4.1 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
 | codex | Discoverability | Dimension comparison | N/A | Discoverability is not applicable to the no-skill baseline; there is no installed skill to discover. |
-| codex | Efficiency | Token-only comparison | 88.1% → 87.3% (-0.8 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
+| codex | Efficiency | Token-only comparison | 89.4% → 86.8% (-2.6 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
 
 ### Tier Status
 
@@ -103,18 +107,8 @@ Shared-source comparisons use the same signals and weights on both conditions. T
 | Tier 2 | Semantic deduplication | **PASSED WITH OBSERVATIONS** | 2 validator(s); 1 finding(s) |
 | Tier 3 | Live agent evaluation | **PASS** | 2 agent(s); 4 task(s) |
 
-### Overall verdict
-
-✅ **Overall verdict: PASS — Recommended for publication**
-
-### Publication Recommendation
-
-Recommended for publication based on the completed evaluation evidence in this report.
-
-Evaluation date: 2026-11-18; evaluator version `1.6.10`; environment `k8s-sandbox`; 1 attempt per task.
-
 ## Skill Version(s): <br>
-155651c (source: git SHA, committed 2026-11-17); targets DOCA 3.6 (source: frontmatter doca_version) <br>
+88bc58c (source: git SHA, committed 2026-11-26) <br>
 
 ## Ethical Considerations: <br>
 NVIDIA believes Trustworthy AI is a shared responsibility and we have established policies and practices to enable development for a wide array of AI applications. When downloaded or used in accordance with our terms of service, developers should work with their internal team to ensure this skill meets requirements for the relevant industry and use case and addresses unforeseen product misuse. <br>

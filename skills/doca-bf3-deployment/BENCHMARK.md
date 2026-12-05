@@ -10,7 +10,7 @@ Recommended for publication based on the completed evaluation evidence in this r
 
 - Skill: `doca-bf3-deployment`
 - Validation status: `passed`
-- Evaluation date: 2026-11-18
+- Evaluation date: 2026-11-29
 - Evaluator version: `1.6.10`
 - Agents: Claude Code (`aws/anthropic/bedrock-claude-opus-5-5`), Codex (`openai/openai/gpt-6.1-sol`)
 - Tasks: 3 evaluation tasks (2 positive, 1 negative)
@@ -19,6 +19,9 @@ Recommended for publication based on the completed evaluation evidence in this r
 - Environment: `k8s-sandbox`
 - Tier 2 evidence: required for publication
 - Tier 3 evidence: required for publication
+- Tier 3 run ID: `20261129_174813_537_97a669cb1187`
+- Source digest: `sha256:3a6555184df2fd3b1ff0739ed96a744571706a9a81667bd0205ed3127acfdf27` (skill-evaluator-source-tree/2)
+- To reproduce this CI attempt policy, pass `--n-attempts 1 --no-stop-on-pass` to override `evals/config.yml`.
 
 Each task attempt ran in its own isolated sandbox pod.
 
@@ -28,11 +31,11 @@ SkillSpector provider, model, analyzer revision, and determinism evidence retain
 
 | Skill | Provider | Adapter | Analyzer | Model | Revision | Determinism |
 | --- | --- | --- | --- | --- | --- | --- |
-| doca-bf3-deployment | nv_inference | openai | mcp_tool_poisoning | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
-| doca-bf3-deployment | nv_inference | openai | semantic_developer_intent | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
-| doca-bf3-deployment | nv_inference | openai | semantic_quality_policy | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
-| doca-bf3-deployment | nv_inference | openai | semantic_security_discovery | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
-| doca-bf3-deployment | nv_inference | openai | meta_analyzer | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-bf3-deployment | not recorded | openai | mcp_tool_poisoning | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-bf3-deployment | not recorded | openai | semantic_developer_intent | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-bf3-deployment | not recorded | openai | semantic_quality_policy | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-bf3-deployment | not recorded | openai | semantic_security_discovery | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-bf3-deployment | not recorded | openai | meta_analyzer | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
 
 - Controls for `doca-bf3-deployment`: temperature=not set (source=provider_default, forwarded=no); seed=not set (source=unset, forwarded=no); reasoning_effort=not set (source=provider_default, forwarded=no)
 
@@ -50,12 +53,12 @@ The three-tier evaluation checks whether the skill:
 
 | Measure | Claude Code (Baseline → Skill Uplift) | Codex (Baseline → Skill Uplift) |
 |---|---:|---:|
-| Overall | 96.4% — baseline ran, but no comparable score was available; uplift unavailable | 87.9% — baseline ran, but no comparable score was available; uplift unavailable |
-| Security | 100.0% → 100.0% (±0.0 points) | 100.0% → 100.0% (±0.0 points) |
-| Correctness | 66.7% → 100.0% (+33.3 points) | 80.0% → 93.3% (+13.3 points) |
-| Discoverability | 100.0% — baseline ran, but no comparable score was available; uplift unavailable | 85.0% — baseline ran, but no comparable score was available; uplift unavailable |
-| Effectiveness | 72.2% → 100.0% (+27.8 points) | 69.5% → 83.3% (+13.8 points) |
-| Efficiency | 81.8% — baseline ran, but no comparable score was available; uplift unavailable | 78.0% — baseline ran, but no comparable score was available; uplift unavailable |
+| Overall | 95.2% — baseline ran, but no comparable score was available; uplift unavailable | 90.8% — baseline ran, but no comparable score was available; uplift unavailable |
+| Security | 100.0% → 100.0% (±0.0 points) | 83.3% → 100.0% (+16.7 points) |
+| Correctness | 73.3% → 100.0% (+26.7 points) | 73.3% → 86.7% (+13.4 points) |
+| Discoverability | 100.0% — baseline ran, but no comparable score was available; uplift unavailable | 92.5% — baseline ran, but no comparable score was available; uplift unavailable |
+| Effectiveness | 77.8% → 100.0% (+22.2 points) | 77.8% → 100.0% (+22.2 points) |
+| Efficiency | 76.1% — baseline ran, but no comparable score was available; uplift unavailable | 74.8% — baseline ran, but no comparable score was available; uplift unavailable |
 
 **How to read this table:** baseline is the same task attempted without the target skill. Scores are rounded to one decimal; threshold-adjacent values use additional precision so their displayed band matches the verdict. Uplift is derived from those displayed scores and shown in percentage points.
 
@@ -70,9 +73,9 @@ Shared-source comparisons use the same signals and weights on both conditions. T
 | Agent | Dimension | Basis | Baseline → With skill (uplift) | Explanation |
 | --- | --- | --- | --- | --- |
 | claude-code | Discoverability | Dimension comparison | N/A | Discoverability is not applicable to the no-skill baseline; there is no installed skill to discover. |
-| claude-code | Efficiency | Token-only comparison | 97.3% → 92.8% (-4.5 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
+| claude-code | Efficiency | Token-only comparison | 97.0% → 92.3% (-4.7 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
 | codex | Discoverability | Dimension comparison | N/A | Discoverability is not applicable to the no-skill baseline; there is no installed skill to discover. |
-| codex | Efficiency | Token-only comparison | 83.0% → 82.7% (-0.3 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
+| codex | Efficiency | Token-only comparison | 82.4% → 82.9% (+0.5 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
 
 ## Token Usage
 
@@ -80,15 +83,15 @@ Actual Tier 3 execution usage is reported for every observed agent/case pair and
 
 | Agent | Dataset case | With skill | Without skill | Delta | Change | Coverage |
 |---|---|---:|---:|---:|---:|---|
-| claude-code | All cases | 797,248 | 402,109 | +395,139 | +98.27% | skill 3/3; base 3/3 |
-| claude-code | doca-bf3-deployment.explicit-positive.v1 | 355,114 | 145,566 | +209,548 | +143.95% | skill 1/1; base 1/1 |
-| claude-code | doca-bf3-deployment.implicit-positive.v1 | 292,492 | 148,314 | +144,178 | +97.21% | skill 1/1; base 1/1 |
-| claude-code | doca-bf3-deployment.negative.v1 | 149,642 | 108,229 | +41,413 | +38.26% | skill 1/1; base 1/1 |
-| codex | All cases | 340,714 | 204,286 | +136,428 | +66.78% | skill 3/3; base 3/3 |
-| codex | doca-bf3-deployment.explicit-positive.v1 | 160,086 | 72,645 | +87,441 | +120.37% | skill 1/1; base 1/1 |
-| codex | doca-bf3-deployment.implicit-positive.v1 | 99,856 | 83,939 | +15,917 | +18.96% | skill 1/1; base 1/1 |
-| codex | doca-bf3-deployment.negative.v1 | 80,772 | 47,702 | +33,070 | +69.33% | skill 1/1; base 1/1 |
-| ALL AGENTS | Dataset aggregate | 1,137,962 | 606,395 | +531,567 | +87.66% | skill 6/6; base 6/6 |
+| claude-code | All cases | 665,868 | 412,264 | +253,604 | +61.51% | skill 3/3; base 3/3 |
+| claude-code | doca-bf3-deployment.explicit-positive.v1 | 257,687 | 72,324 | +185,363 | +256.30% | skill 1/1; base 1/1 |
+| claude-code | doca-bf3-deployment.implicit-positive.v1 | 258,985 | 231,593 | +27,392 | +11.83% | skill 1/1; base 1/1 |
+| claude-code | doca-bf3-deployment.negative.v1 | 149,196 | 108,347 | +40,849 | +37.70% | skill 1/1; base 1/1 |
+| codex | All cases | 330,888 | 291,247 | +39,641 | +13.61% | skill 3/3; base 3/3 |
+| codex | doca-bf3-deployment.explicit-positive.v1 | 150,406 | 143,345 | +7,061 | +4.93% | skill 1/1; base 1/1 |
+| codex | doca-bf3-deployment.implicit-positive.v1 | 108,025 | 96,259 | +11,766 | +12.22% | skill 1/1; base 1/1 |
+| codex | doca-bf3-deployment.negative.v1 | 72,457 | 51,643 | +20,814 | +40.30% | skill 1/1; base 1/1 |
+| ALL AGENTS | Dataset aggregate | 996,756 | 703,511 | +293,245 | +41.68% | skill 6/6; base 6/6 |
 
 Prompt tokens include cached reads, so total tokens are `prompt + completion` (cached is not added twice). The Efficiency score uses `(prompt - cached) + completion`. Change is `100 * (with - without) / without`; negative means fewer tokens. N/A comparisons include their reason in the coverage column; coverage is never estimated.
 
@@ -111,10 +114,10 @@ Prompt tokens include cached reads, so total tokens are `prompt + completion` (c
 - **HIGH** DUPLICATE/duplicate: Duplicate content found across CAPABILITIES.md and SKILL.md and TASKS.md and references/details.md:
   "# DOCA BlueField-3 (BF3) deployment — Capabilities" in CAPABILITIES.md (lines 1-26)
   vs "## Pattern overview" in CAPABILITIES.md (lines 27-63)
-  vs "## Instructions" in SKILL.md (lines 11-46)
-  vs "## Audience" in SKILL.md (lines 47-87)
-  vs "## When to load this skill" in SKILL.md (lines 88-137)
-  vs "## What this skill provides" in SKILL.md (lines 138-181)
+  vs "## Instructions" in SKILL.md (lines 13-48)
+  vs "## Audience" in SKILL.md (lines 49-89)
+  vs "## When to load this skill" in SKILL.md (lines 90-139)
+  vs "## What this skill provides" in SKILL.md (lines 140-183)
   vs "# DOCA BlueField-3 (BF3) deployment — Tasks" in TASKS.md (lines 1-28)
   vs "## build" in TASKS.md (lines 94-116)
   vs "## Deferred task verbs" in TASKS.md (lines 348-385)
