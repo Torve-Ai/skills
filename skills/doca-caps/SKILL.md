@@ -26,15 +26,18 @@ metadata:
     - caps
     - tools
 compatibility: >
-  Requires DOCA SDK ≥ 2.6.0 installed at /opt/mellanox/doca on Linux
-  (Ubuntu 22.04/24.04 or RHEL/SLES) with a BlueField DPU or ConnectX
-  NIC; runs identically on the host or on the BlueField Arm side.
-  Invokes /opt/mellanox/doca/tools/doca_caps and reads `pkg-config
-  doca-common` to confirm the install. The validation steps require a
-  live DOCA install.
+  Requires DOCA SDK ≥ 2.6.0 (a local install at /opt/mellanox/doca, the
+  NGC DOCA container, or a remote DOCA host) on Linux (Ubuntu 22.04/24.04
+  or RHEL/SLES) with a BlueField DPU or ConnectX NIC; runs identically on
+  the host or on the BlueField Arm side. Invokes
+  /opt/mellanox/doca/tools/doca_caps and reads `pkg-config doca-common`
+  to confirm the install. The validation steps require a live DOCA
+  install.
 ---
 
 # DOCA Capabilities Print Tool (`doca_caps`)
+
+> **Host checks.** Commands here that inspect the user's DOCA host (listing or reading `/opt/mellanox/doca`, release files such as `/etc/mlnx-release` or `/etc/nvidia/bf-release`, `/dev/mst`) or reach the BlueField (RShim, SSH, BMC) are for that host. Run them yourself only if the user confirms you are on it; otherwise answer from this skill, give the commands for the user to run, and treat values you can't see as unknown.
 
 ## Examples
 

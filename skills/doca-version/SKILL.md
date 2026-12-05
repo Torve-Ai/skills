@@ -1,20 +1,7 @@
 ---
 license: Apache-2.0
 name: doca-version
-description: >
-  DOCA version handling: detect the installed release and validate the
-  four-way match across pkg-config doca-common, applications/VERSION,
-  doca_caps --version, and bfver/mlnx-release on BlueField; reason about
-  NGC tags; look up whether a capability exists on this release; diagnose
-  build-vs-runtime drift. Use this skill alongside doca-debug when a symptom
-  smells of version skew: "built but nothing on the wire", "undefined
-  reference to a symbol the docs claim exists", "DOCA_ERROR_NOT_SUPPORTED
-  at runtime", "what does latest mean for this tag", or "is my LTS still
-  supported". Once all four sources match, the component's build / run
-  workflow belongs to its own library, service or tool skill. Refuse
-  install / package choice (doca-setup), per-library API questions
-  (matching library skill), DOCA_ERROR_* taxonomy
-  (doca-programming-guide), and the general debug ladder (doca-debug).
+description: "DOCA version handling: detect the installed release and validate the four-way match across pkg-config doca-common, applications/VERSION, doca_caps --version, and bfver/mlnx-release on BlueField; reason about NGC tags; look up whether a capability exists on this release; diagnose build-vs-runtime drift. Use this skill alongside doca-debug when a symptom smells of version skew: \"built but nothing on the wire\", \"undefined reference to a symbol the docs claim exists\", \"DOCA_ERROR_NOT_SUPPORTED at runtime\", \"which NGC tag should I pull\", \"what does latest mean for this tag\", or \"is my LTS still supported\". Once all four sources match, the component's build / run workflow belongs to its own library, service or tool skill. Refuse install / package choice (doca-setup), per-library API questions (matching library skill), DOCA_ERROR_* taxonomy (doca-programming-guide), and the general debug ladder (doca-debug).\n"
 metadata:
   author: NVIDIA <doca-feedback@nvidia.com>
   kind: library
@@ -30,6 +17,8 @@ compatibility: >
 ---
 
 # DOCA version
+
+> **Host checks.** Commands here that inspect the user's DOCA host (listing or reading `/opt/mellanox/doca`, release files such as `/etc/mlnx-release` or `/etc/nvidia/bf-release`, `/dev/mst`) or reach the BlueField (RShim, SSH, BMC) are for that host. Run them yourself only if the user confirms you are on it; otherwise answer from this skill, give the commands for the user to run, and treat values you can't see as unknown.
 
 ## Examples
 

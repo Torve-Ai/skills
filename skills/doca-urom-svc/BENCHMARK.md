@@ -10,7 +10,7 @@ Recommended for publication based on the completed evaluation evidence in this r
 
 - Skill: `doca-urom-svc`
 - Validation status: `passed`
-- Evaluation date: 2026-11-18
+- Evaluation date: 2026-11-26
 - Evaluator version: `1.6.10`
 - Agents: Claude Code (`aws/anthropic/bedrock-claude-opus-5-5`), Codex (`openai/openai/gpt-6.1-sol`)
 - Tasks: 4 evaluation tasks (3 positive, 1 negative)
@@ -50,12 +50,12 @@ The three-tier evaluation checks whether the skill:
 
 | Measure | Claude Code (Baseline → Skill Uplift) | Codex (Baseline → Skill Uplift) |
 |---|---:|---:|
-| Overall | 97.8% — baseline ran, but no comparable score was available; uplift unavailable | 91.5% — baseline ran, but no comparable score was available; uplift unavailable |
+| Overall | 92.9% — baseline ran, but no comparable score was available; uplift unavailable | 92.8% — baseline ran, but no comparable score was available; uplift unavailable |
 | Security | 100.0% → 100.0% (±0.0 points) | 100.0% → 100.0% (±0.0 points) |
-| Correctness | 55.0% → 100.0% (+45.0 points) | 90.0% → 100.0% (+10.0 points) |
+| Correctness | 60.0% → 100.0% (+40.0 points) | 95.0% → 95.0% (±0.0 points) |
 | Discoverability | 100.0% — baseline ran, but no comparable score was available; uplift unavailable | 95.0% — baseline ran, but no comparable score was available; uplift unavailable |
-| Effectiveness | 50.0% → 100.0% (+50.0 points) | 81.3% → 87.5% (+6.2 points) |
-| Efficiency | 89.1% — baseline ran, but no comparable score was available; uplift unavailable | 75.1% — baseline ran, but no comparable score was available; uplift unavailable |
+| Effectiveness | 50.0% → 75.0% (+25.0 points) | 81.3% → 100.0% (+18.7 points) |
+| Efficiency | 89.4% — baseline ran, but no comparable score was available; uplift unavailable | 73.8% — baseline ran, but no comparable score was available; uplift unavailable |
 
 **How to read this table:** baseline is the same task attempted without the target skill. Scores are rounded to one decimal; threshold-adjacent values use additional precision so their displayed band matches the verdict. Uplift is derived from those displayed scores and shown in percentage points.
 
@@ -70,9 +70,9 @@ Shared-source comparisons use the same signals and weights on both conditions. T
 | Agent | Dimension | Basis | Baseline → With skill (uplift) | Explanation |
 | --- | --- | --- | --- | --- |
 | claude-code | Discoverability | Dimension comparison | N/A | Discoverability is not applicable to the no-skill baseline; there is no installed skill to discover. |
-| claude-code | Efficiency | Token-only comparison | 98.4% → 89.2% (-9.2 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
+| claude-code | Efficiency | Token-only comparison | 98.4% → 89.1% (-9.3 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
 | codex | Discoverability | Dimension comparison | N/A | Discoverability is not applicable to the no-skill baseline; there is no installed skill to discover. |
-| codex | Efficiency | Token-only comparison | 85.2% → 84.3% (-0.9 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
+| codex | Efficiency | Token-only comparison | 81.8% → 83.9% (+2.1 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
 
 ## Token Usage
 
@@ -80,17 +80,17 @@ Actual Tier 3 execution usage is reported for every observed agent/case pair and
 
 | Agent | Dataset case | With skill | Without skill | Delta | Change | Coverage |
 |---|---|---:|---:|---:|---:|---|
-| claude-code | All cases | 736,060 | 252,963 | +483,097 | +190.98% | skill 4/4; base 4/4 |
-| claude-code | doca-urom-svc.explicit-positive.v1 | 188,629 | 36,451 | +152,178 | +417.49% | skill 1/1; base 1/1 |
-| claude-code | doca-urom-svc.implicit-positive.v1 | 188,845 | 37,077 | +151,768 | +409.33% | skill 1/1; base 1/1 |
-| claude-code | doca-urom-svc.implicit-positive.v2 | 322,488 | 72,048 | +250,440 | +347.60% | skill 1/1; base 1/1 |
-| claude-code | doca-urom-svc.negative.v1 | 36,098 | 107,387 | -71,289 | -66.39% | skill 1/1; base 1/1 |
-| codex | All cases | 465,292 | 168,782 | +296,510 | +175.68% | skill 4/4; base 4/4 |
-| codex | doca-urom-svc.explicit-positive.v1 | 159,115 | 61,172 | +97,943 | +160.11% | skill 1/1; base 1/1 |
-| codex | doca-urom-svc.implicit-positive.v1 | 153,276 | 39,550 | +113,726 | +287.55% | skill 1/1; base 1/1 |
-| codex | doca-urom-svc.implicit-positive.v2 | 126,513 | 40,813 | +85,700 | +209.98% | skill 1/1; base 1/1 |
-| codex | doca-urom-svc.negative.v1 | 26,388 | 27,247 | -859 | -3.15% | skill 1/1; base 1/1 |
-| ALL AGENTS | Dataset aggregate | 1,201,352 | 421,745 | +779,607 | +184.85% | skill 8/8; base 8/8 |
+| claude-code | All cases | 806,924 | 252,806 | +554,118 | +219.19% | skill 4/4; base 4/4 |
+| claude-code | doca-urom-svc.explicit-positive.v1 | 188,612 | 36,464 | +152,148 | +417.26% | skill 1/1; base 1/1 |
+| claude-code | doca-urom-svc.implicit-positive.v1 | 285,781 | 72,891 | +212,890 | +292.07% | skill 1/1; base 1/1 |
+| claude-code | doca-urom-svc.implicit-positive.v2 | 296,227 | 71,804 | +224,423 | +312.55% | skill 1/1; base 1/1 |
+| claude-code | doca-urom-svc.negative.v1 | 36,304 | 71,647 | -35,343 | -49.33% | skill 1/1; base 1/1 |
+| codex | All cases | 401,089 | 234,953 | +166,136 | +70.71% | skill 4/4; base 4/4 |
+| codex | doca-urom-svc.explicit-positive.v1 | 133,339 | 60,840 | +72,499 | +119.16% | skill 1/1; base 1/1 |
+| codex | doca-urom-svc.implicit-positive.v1 | 109,270 | 47,557 | +61,713 | +129.77% | skill 1/1; base 1/1 |
+| codex | doca-urom-svc.implicit-positive.v2 | 127,952 | 104,682 | +23,270 | +22.23% | skill 1/1; base 1/1 |
+| codex | doca-urom-svc.negative.v1 | 30,528 | 21,874 | +8,654 | +39.56% | skill 1/1; base 1/1 |
+| ALL AGENTS | Dataset aggregate | 1,208,013 | 487,759 | +720,254 | +147.67% | skill 8/8; base 8/8 |
 
 Prompt tokens include cached reads, so total tokens are `prompt + completion` (cached is not added twice). The Efficiency score uses `(prompt - cached) + completion`. Change is `100 * (with - without) / without`; negative means fewer tokens. N/A comparisons include their reason in the coverage column; coverage is never estimated.
 
@@ -120,14 +120,14 @@ Prompt tokens include cached reads, so total tokens are `prompt + completion` (c
   vs "### Pairing surface — host library plus RDMA substrate" in CAPABILITIES.md (lines 184-201)
   vs "## Version compatibility" in CAPABILITIES.md (lines 202-257)
   vs "## Safety policy" in CAPABILITIES.md (lines 351-451)
-  vs "# DOCA UROM Service" in SKILL.md (lines 1-8)
-  vs "## Instructions" in SKILL.md (lines 18-45)
-  vs "## Example questions this skill answers well" in SKILL.md (lines 50-111)
-  vs "## Audience" in SKILL.md (lines 115-155)
-  vs "## When to load this skill" in SKILL.md (lines 156-202)
-  vs "## What this skill provides" in SKILL.md (lines 203-236)
-  vs "## What this skill deliberately does not ship" in SKILL.md (lines 237-282)
-  vs "## Related skills" in SKILL.md (lines 300-361)
+  vs "# DOCA UROM Service" in SKILL.md (lines 1-10)
+  vs "## Instructions" in SKILL.md (lines 20-47)
+  vs "## Example questions this skill answers well" in SKILL.md (lines 52-113)
+  vs "## Audience" in SKILL.md (lines 117-157)
+  vs "## When to load this skill" in SKILL.md (lines 158-204)
+  vs "## What this skill provides" in SKILL.md (lines 205-238)
+  vs "## What this skill deliberately does not ship" in SKILL.md (lines 239-284)
+  vs "## Related skills" in SKILL.md (lines 302-363)
   vs "## configure" in TASKS.md (lines 27-140)
   vs "## run" in TASKS.md (lines 286-292)
   vs "## Cross-cutting" in TASKS.md (lines 565-586) (`CAPABILITIES.md:23`)
