@@ -1,9 +1,7 @@
 name: Sync NVIDIA upstream
 
 on:
-  schedule:
-    # Runs daily at 00:17 UTC (06:17 Asia/Dhaka).
-    - cron: "17 0 * * *"
+  # Consolidated into sync-all-skills.yml (daily). Keep manual trigger here if needed.
   workflow_dispatch:
 
 permissions:
@@ -45,5 +43,5 @@ jobs:
             exit 0
           fi
 
-          git merge --no-edit upstream/main
+          git merge -X ours --no-edit upstream/main
           git push origin HEAD:main

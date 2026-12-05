@@ -1,0 +1,76 @@
+name: Sync All Skills (NVIDIA + Claude Code Templates)
+
+on:
+  schedule:
+    # Runs once daily at 02:00 UTC (08:00 Asia/Dhaka).
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-all-skills
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Daily sync from NVIDIA/skills & claude-code-templates
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out Torve-Ai/skills main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Sync NVIDIA/skills upstream
+        shell: bash
+        run: |
+          set -euo pipefail
+          git remote add upstream https://github.com/NVIDIA/skills.git || git remote set-url upstream https://github.com/NVIDIA/skills.git
+          git fetch upstream main --prune
+
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "Torve main already contains the latest NVIDIA upstream commit."
+          else
+            # Keep Torve-Ai customizations (e.g. README.md, docs/, plugins/nvidia-skills/README.md)
+            # when upstream edits the same lines, while pulling all new/updated NVIDIA skills.
+            if ! git merge -X ours --no-edit upstream/main; then
+              echo "Resolving remaining tree conflicts in favor of Torve-Ai/skills..."
+              git status --porcelain | awk '/^(DU|UD|DD|AA|UU)/ {print $2}' | while IFS= read -r f; do
+                [ -n "$f" ] || continue
+                git checkout --ours -- "$f" 2>/dev/null || git rm -f -- "$f" 2>/dev/null || true
+                git add -- "$f" 2>/dev/null || true
+              done
+              git commit --no-edit || true
+            fi
+          fi
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Sync davila7/claude-code-templates skills
+        run: |
+          python3 .github/scripts/sync_cct_skills.py
+
+      - name: Commit and push synced skills
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No skill changes to commit."
+            exit 0
+          fi
+
+          git add -A
+          git commit -m "chore(sync): daily sync from NVIDIA/skills and claude-code-templates"
+          git push origin HEAD:main

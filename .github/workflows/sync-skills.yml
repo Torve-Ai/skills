@@ -12,9 +12,9 @@
 name: Sync Skills from Product Repos
 
 on:
-  schedule:
-    # Hourly
-    - cron: "0 * * * *"
+  # Disabled inherited NVIDIA-internal hourly schedule (requires SKILLS_SYNC_PAT,
+  # Actions PR permissions, and GitHub Issues). NVIDIA skills are synced from
+  # NVIDIA/skills via sync-all-skills.yml.
   workflow_dispatch: # Allow manual trigger
 
 permissions:
