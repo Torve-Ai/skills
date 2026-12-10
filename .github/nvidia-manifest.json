@@ -1,6 +1,6 @@
 {
   "source": "https://github.com/NVIDIA/skills.git",
-  "source_commit": "506c82413bc353c275d04dd4688d7f9ea2c242a4",
+  "source_commit": "626c9593352f068759a77201ac3f3ea8c31a8098",
   "count": 536,
   "skills": [
     "accelerated-computing-cudf",
@@ -403,7 +403,6 @@
     "ovannotators-dataset-capture",
     "ovannotators-dataset-quickstart",
     "ovnewton-usage",
-    "paidf-cosmos-predict",
     "physical-ai-defect-image-generation",
     "physical-ai-infrastructure-setup-and-resilient-scaling",
     "physical-ai-neural-reconstruction",
@@ -453,6 +452,7 @@
     "tao-finetune-kumo-forecast",
     "tao-finetune-video-clip",
     "tao-generate-anomalies",
+    "tao-generate-cosmos-predict-videos",
     "tao-generate-image-embeddings",
     "tao-generate-image-grounding",
     "tao-generate-od-defects",
