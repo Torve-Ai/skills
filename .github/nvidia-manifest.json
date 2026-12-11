@@ -1,6 +1,6 @@
 {
   "source": "https://github.com/NVIDIA/skills.git",
-  "source_commit": "626c9593352f068759a77201ac3f3ea8c31a8098",
+  "source_commit": "77df7e6e2c3d0183984e589eec71739a415a0f66",
   "count": 536,
   "skills": [
     "accelerated-computing-cudf",
