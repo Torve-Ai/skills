@@ -42,3 +42,27 @@ components:
       - short-form-motion-captions
       - short-form-video-scriptwriting
       - agent-skill-safety-scanner
+      - geo-aeo-citability-audit
+      - llms-txt-generator
+      - website-security-headers-check
+      - ffmpeg-short-clip-extractor
+      - reference-video-shot-breakdown
+      - explainer-video-storyboard
+      - short-video-hook-designer
+      - recent-social-signal-research
+      - grill-me-requirements-interview
+      - minimal-diff-code-fix
+      - codebase-knowledge-graph-map
+      - ui-taste-art-direction
+      - landing-page-cro-audit
+      - lifecycle-email-flow-planner
+      - facebook-page-content-calendar
+      - ecommerce-product-page-optimizer
+      - n8n-workflow-error-handling
+      - spreadsheet-data-cleaning-audit
+      - small-business-invoice-followup
+      - socratic-tutor-lesson-plan
+      - api-cost-usage-optimizer
+      - mcp-server-tool-designer
+      - dependency-vulnerability-triage
+      - accessibility-wcag-quick-audit
