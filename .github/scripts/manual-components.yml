@@ -36,3 +36,9 @@ components:
       - pva-opgen
       - pva-setup
       - pva-spec
+  - name: Torve AI
+    description: Manually curated agent skills added by Torve AI, covering motion video, script writing, cybersecurity, website security checks, SEO and other trending topics.
+    catalog_dirs:
+      - short-form-motion-captions
+      - short-form-video-scriptwriting
+      - agent-skill-safety-scanner
