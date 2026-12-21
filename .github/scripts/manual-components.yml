@@ -66,3 +66,27 @@ components:
       - mcp-server-tool-designer
       - dependency-vulnerability-triage
       - accessibility-wcag-quick-audit
+      - hyperframes-motion-scene-builder
+      - podcast-to-reels-content-pipeline
+      - youtube-thumbnail-title-packaging
+      - ai-text-humanizer-voice-match
+      - technical-seo-schema-audit
+      - core-web-vitals-fix-plan
+      - multi-agent-security-audit-verify
+      - secrets-in-repo-remediation
+      - supabase-rls-policy-audit
+      - playwright-e2e-flaky-test-fixer
+      - react-render-performance-audit
+      - mobile-app-design-system-builder
+      - threejs-cinematic-scene-director
+      - instagram-reels-growth-research
+      - sales-call-crm-followup-notes
+      - contract-clause-risk-summary
+      - real-estate-listing-launch-plan
+      - travel-itinerary-budget-planner
+      - fitness-progress-plateau-review
+      - meal-plan-grocery-list-builder
+      - game-prototype-playtest-loop
+      - music-lyrics-song-structure-coach
+      - obsidian-vault-knowledge-organizer
+      - agent-memory-session-handoff
