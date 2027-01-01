@@ -5,6 +5,8 @@
 
 **A Torve-maintained catalog of Agent Skills for Claude Code, Codex, and other coding agents.**
 
+<!-- torve-catalog-count --> **1,782 skills in the catalog.** <!-- /torve-catalog-count -->
+
 [![Torve](https://img.shields.io/badge/Torve-Agent%20Skills-6C47FF?style=flat)](https://github.com/Torve-Ai/skills)
 [![Agent Skills Spec](https://img.shields.io/badge/Agent%20Skills-Specification-blue)](https://agentskills.io)
 [![License](https://img.shields.io/badge/License-Apache%202.0%20%2B%20CC--BY--4.0-green.svg)](#license)

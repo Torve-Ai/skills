@@ -5,6 +5,11 @@ on:
     # Runs once daily at 02:00 UTC (08:00 Asia/Dhaka).
     - cron: "0 2 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/**/SKILL.md'
+      - '.github/scripts/build_site_catalog.py'
 
 permissions:
   contents: write
@@ -35,12 +40,17 @@ jobs:
           python-version: "3.11"
 
       - name: Sync NVIDIA/skills
+        if: github.event_name != 'push'
         run: |
           python3 .github/scripts/sync_nvidia_skills.py
 
       - name: Sync davila7/claude-code-templates skills
+        if: github.event_name != 'push'
         run: |
           python3 .github/scripts/sync_cct_skills.py
+
+      - name: Publish complete skill inventory
+        run: python3 .github/scripts/build_site_catalog.py
 
       - name: Commit and push synced skills
         shell: bash
@@ -52,5 +62,5 @@ jobs:
           fi
 
           git add -A
-          git commit -m "chore(sync): daily sync from NVIDIA/skills and claude-code-templates"
+          git commit -m "chore(skills): refresh the published catalog"
           git push origin HEAD:main
