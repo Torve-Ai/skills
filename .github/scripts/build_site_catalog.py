@@ -1,4 +1,4 @@
-"""Publish the website inventory and README total from installed skill files."""
+"""Publish a fallback website inventory from installed skill files."""
 
 import json
 import re
@@ -22,12 +22,4 @@ catalog = {
 }
 (metadata / "site-catalog.json").write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
 
-readme = root / "README.md"
-original = readme.read_bytes()
-line = f"<!-- torve-catalog-count --> **{len(slugs):,} skills in the catalog.** <!-- /torve-catalog-count -->".encode()
-pattern = rb"<!-- torve-catalog-count -->[^\r\n]*<!-- /torve-catalog-count -->"
-updated, replacements = re.subn(pattern, line, original, count=1)
-if replacements != 1:
-    raise SystemExit("Missing catalog count marker in README.md")
-readme.write_bytes(updated)
 print(f"Catalog has {len(slugs):,} skills")
